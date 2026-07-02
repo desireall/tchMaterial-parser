@@ -36,3 +36,6 @@ Desktop.ini
 tmp/
 temp/
 /[dD][eE][vV][fF][iI][lL][eE]
+
+# Web 版下载输出目录
+downloads/

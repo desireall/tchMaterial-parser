@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>tchMaterial-parser 项目文档 · 环境与下载方法</title>
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #656d76;
+    --border: #d0d7de;
+    --accent: #0969da;
+    --accent-soft: #ddf4ff;
+    --code-bg: #f6f8fa;
+    --green: #1a7f37;
+    --orange: #9a6700;
+    --red: #cf222e;
+    --shadow: 0 1px 3px rgba(27,31,36,.08), 0 8px 24px rgba(27,31,36,.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .layout { display: flex; max-width: 1200px; margin: 0 auto; gap: 24px; padding: 24px; }
+  nav.toc {
+    position: sticky; top: 24px; align-self: flex-start;
+    width: 230px; flex-shrink: 0;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; box-shadow: var(--shadow);
+    max-height: calc(100vh - 48px); overflow-y: auto;
+  }
+  nav.toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 0 0 10px; }
+  nav.toc a { display: block; color: var(--text); text-decoration: none; padding: 5px 10px; border-radius: 6px; font-size: 14px; }
+  nav.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+  nav.toc a.sub { padding-left: 22px; font-size: 13px; color: var(--muted); }
+  main { flex: 1; min-width: 0; }
+  header.hero {
+    background: linear-gradient(135deg, #0969da 0%, #218bff 100%);
+    color: #fff; border-radius: 16px; padding: 36px 32px; margin-bottom: 28px;
+    box-shadow: var(--shadow);
+  }
+  header.hero h1 { margin: 0 0 8px; font-size: 28px; }
+  header.hero p { margin: 4px 0; opacity: .95; }
+  .badges { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); padding: 3px 12px; border-radius: 20px; font-size: 13px; }
+  section {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px 28px; margin-bottom: 22px; box-shadow: var(--shadow);
+  }
+  section h2 { margin-top: 0; font-size: 21px; border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px; }
+  section h3 { font-size: 17px; margin-top: 26px; }
+  code { background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; font-family: "SF Mono", Consolas, "Roboto Mono", monospace; font-size: 13px; color: var(--red); }
+  pre {
+    background: #0d1117; color: #e6edf3; border-radius: 10px; padding: 16px 18px; overflow-x: auto;
+    font-family: "SF Mono", Consolas, "Roboto Mono", monospace; font-size: 13px; line-height: 1.6;
+  }
+  pre code { background: none; border: none; color: inherit; padding: 0; }
+  .tok-c { color: #8b949e; }
+  .tok-k { color: #ff7b72; }
+  .tok-s { color: #a5d6ff; }
+  .tok-f { color: #d2a8ff; }
+  .tok-n { color: #79c0ff; }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; font-size: 14px; }
+  th { background: var(--code-bg); font-weight: 600; }
+  .note, .warn, .tip { border-radius: 8px; padding: 12px 16px; margin: 16px 0; border-left: 4px solid; font-size: 14px; }
+  .note { background: var(--accent-soft); border-color: var(--accent); }
+  .warn { background: #fff8c5; border-color: var(--orange); }
+  .tip  { background: #dafbe1; border-color: var(--green); }
+  .note b, .warn b, .tip b { display: inline-block; margin-bottom: 2px; }
+  ol, ul { padding-left: 22px; }
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 16px 0; }
+  .flow .step { background: var(--accent-soft); border: 1px solid var(--accent); color: var(--accent); border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+  .flow .arr { color: var(--muted); font-weight: 700; }
+  .kv { display: grid; grid-template-columns: 160px 1fr; gap: 6px 16px; font-size: 14px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 0 40px; }
+  a { color: var(--accent); }
+  @media (max-width: 860px) { .layout { flex-direction: column; } nav.toc { position: static; width: 100%; max-height: none; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="toc">
+    <h2>目录</h2>
+    <a href="#overview">1. 项目概述</a>
+    <a href="#structure" class="sub">项目结构</a>
+    <a href="#env">2. 环境准备</a>
+    <a href="#env-deps" class="sub">依赖清单</a>
+    <a href="#env-install" class="sub">安装步骤</a>
+    <a href="#run-gui">3. 运行 GUI</a>
+    <a href="#token">4. Access Token</a>
+    <a href="#download-flow">5. 下载原理</a>
+    <a href="#script">6. 脚本/方法调用下载</a>
+    <a href="#script-min" class="sub">最小下载脚本</a>
+    <a href="#script-batch" class="sub">批量 + 书签</a>
+    <a href="#webapp">7. Web 版批量下载工具</a>
+    <a href="#webapp-run" class="sub">安装与启动</a>
+    <a href="#webapp-api" class="sub">接口说明</a>
+    <a href="#compare">8. GUI / Web / CLI 怎么选</a>
+    <a href="#build">9. 打包为可执行文件</a>
+    <a href="#faq">10. 常见问题</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <h1>tchMaterial-parser 项目文档</h1>
+      <p>国家中小学智慧教育平台 · 电子课本 PDF 下载工具</p>
+      <p>环境梳理 · 运行方式 · 命令行 / 方法调用下载指南</p>
+      <div class="badges">
+        <span class="badge">Python 3.x</span>
+        <span class="badge">GUI · Web · CLI</span>
+        <span class="badge">当前版本 v4.0</span>
+        <span class="badge">MIT License</span>
+      </div>
+    </header>
+
+    <section id="overview">
+      <h2>1. 项目概述</h2>
+      <p>本工具从 <a href="https://basic.smartedu.cn/" target="_blank">国家中小学智慧教育平台</a> 解析电子课本的 PDF 下载地址并下载文件，支持批量下载、按课本名自动命名、自动写入 PDF 书签目录，以及可选的 Access Token 授权。</p>
+      <p>原始程序本体是一个单文件的 <b>Tkinter 图形界面程序</b>（<code>src/tchMaterial-parser.pyw</code>），<b>没有内置命令行参数</b>。在此基础上，本项目补充了两种复用同一套核心逻辑的用法：<b>命令行脚本</b>（<code>download_cli.py</code>，第 6 节）与 <b>Web 版</b>（<code>webapp.py</code>，第 7 节）。三者如何取舍见第 8 节对比。</p>
+
+      <h3 id="structure">项目结构</h3>
+      <div class="kv">
+        <div>src/tchMaterial-parser.pyw</div><div>主程序 GUI（解析 + 下载全部逻辑）</div>
+        <div>webapp.py</div><div>Web 版工具（Flask，浏览器批量下载，见第 7 节）</div>
+        <div>download_cli.py</div><div>命令行下载脚本（见第 6 节）</div>
+        <div>example.sh</div><div>CLI 用法示例（shell 脚本，非 Python）</div>
+        <div>requirements.txt</div><div>GUI 版依赖清单</div>
+        <div>requirements-web.txt</div><div>Web 版依赖清单（flask/requests/pypdf）</div>
+        <div>tchMaterial-parser.spec</div><div>PyInstaller 打包配置（Win/Linux/macOS）</div>
+        <div>version.txt</div><div>Windows 可执行文件版本信息</div>
+        <div>downloads/</div><div>Web 版下载输出目录（已 .gitignore 忽略）</div>
+        <div>src/logo.* / favicon.*</div><div>图标资源</div>
+        <div>res/</div><div>README 中使用的截图</div>
+        <div>.github/workflows/</div><div>CI：代码检查与构建发布</div>
+      </div>
+    </section>
+
+    <section id="env">
+      <h2>2. 环境准备</h2>
+      <div class="kv">
+        <div>操作系统</div><div>Windows / Linux / macOS（GUI 运行需要图形界面）</div>
+        <div>Python 版本</div><div>Python 3.x（建议 3.10+，代码使用了 <code>str | None</code> 等新式类型标注）</div>
+        <div>本机检测到</div><div>Python 3.14.6</div>
+        <div>GUI 依赖</div><div>Tkinter（多数发行版随 Python 附带；Linux 可能需单独安装 <code>python3-tk</code>）</div>
+      </div>
+
+      <h3 id="env-deps">依赖清单（requirements.txt）</h3>
+      <table>
+        <tr><th>包</th><th>用途</th></tr>
+        <tr><td><code>requests</code></td><td>发起 HTTP 请求，解析接口 & 下载文件</td></tr>
+        <tr><td><code>pypdf</code></td><td>为下载的 PDF 写入书签目录</td></tr>
+        <tr><td><code>Pillow</code></td><td>GUI 中加载课本封面缩略图</td></tr>
+        <tr><td><code>pyperclip</code></td><td>"解析并复制"按钮：把链接写入剪贴板</td></tr>
+        <tr><td><code>psutil</code></td><td>关闭窗口时清理子进程</td></tr>
+        <tr><td><code>pywin32</code></td><td>仅 Windows：高 DPI 适配、写注册表存 Token</td></tr>
+      </table>
+
+      <h3 id="env-install">安装步骤</h3>
+      <pre><code><span class="tok-c"># 1) 克隆项目</span>
+git clone https://github.com/happycola233/tchMaterial-parser.git
+<span class="tok-k">cd</span> tchMaterial-parser
+
+<span class="tok-c"># 2) 创建并激活虚拟环境（推荐）</span>
+python3 -m venv .venv
+<span class="tok-k">source</span> .venv/bin/activate       <span class="tok-c"># macOS / Linux</span>
+<span class="tok-c"># .venv\Scripts\activate        # Windows PowerShell</span>
+
+<span class="tok-c"># 3) 安装依赖</span>
+pip install -r requirements.txt</code></pre>
+
+      <div class="tip"><b>提示</b><br>如果只想通过脚本下载（第 6 节），最少只需要 <code>requests</code> 和 <code>pypdf</code>：<br><code>pip install requests pypdf</code></div>
+      <div class="warn"><b>Linux 注意</b><br>若运行 GUI 报 <code>ModuleNotFoundError: No module named 'tkinter'</code>，请安装系统包：<code>sudo apt install python3-tk</code>（Debian/Ubuntu）。</div>
+    </section>
+
+    <section id="run-gui">
+      <h2>3. 运行图形界面（GUI）</h2>
+      <p>直接用 Python 运行主程序即可（<code>.pyw</code> 是普通 Python 源码，可用 <code>python</code> 执行）：</p>
+      <pre><code><span class="tok-c"># 在项目根目录下</span>
+python src/tchMaterial-parser.pyw</code></pre>
+      <p>启动后：</p>
+      <ol>
+        <li>左侧树形列表选择课本，或在右侧文本框粘贴课本"预览页面网址"（每行一个，支持多个）。</li>
+        <li>可选勾选"添加书签"、点击"设置 Token"完成授权。</li>
+        <li>点击"下载"，选择保存位置后开始下载；也可点"解析并复制"仅获取直链。</li>
+      </ol>
+      <div class="note"><b>示例网址</b><br><code>https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&amp;contentId=XXXXXX&amp;catalogType=tchMaterial&amp;subCatalog=tchMaterial</code></div>
+    </section>
+
+    <section id="token">
+      <h2>4. Access Token（可选但推荐）</h2>
+      <p>自 v3.1 起未设置 Token 也能下载（走公开 CDN 兜底地址），但该方式不稳定。设置 Token 可提高可靠性。Token 一般 7 天过期，失效后需重新获取。</p>
+      <ol>
+        <li>浏览器登录 <a href="https://auth.smartedu.cn/uias/login" target="_blank">智慧教育平台</a>。</li>
+        <li>按 F12 打开开发者工具 → 控制台（Console）。</li>
+        <li>粘贴并运行以下代码，复制输出的 Access Token：</li>
+      </ol>
+      <pre><code>(<span class="tok-k">function</span> () {
+  <span class="tok-k">const</span> authKey = Object.keys(localStorage).find((key) =>
+    key.startsWith(<span class="tok-s">"ND_UC_AUTH"</span>));
+  <span class="tok-k">if</span> (!authKey) { console.error(<span class="tok-s">"未找到 Access Token，请确保已登录！"</span>); <span class="tok-k">return</span>; }
+  <span class="tok-k">const</span> tokenData = JSON.parse(localStorage.getItem(authKey));
+  <span class="tok-k">const</span> accessToken = JSON.parse(tokenData.value).access_token;
+  console.log(<span class="tok-s">"Access Token:"</span>, accessToken);
+})();</code></pre>
+      <p>在 GUI 中点"设置 Token"粘贴保存。保存位置：</p>
+      <div class="kv">
+        <div>Windows</div><div>注册表 <code>HKEY_CURRENT_USER\Software\tchMaterial-parser</code> → <code>AccessToken</code></div>
+        <div>Linux</div><div><code>~/.config/tchMaterial-parser/data.json</code></div>
+        <div>macOS</div><div><code>~/Library/Application Support/tchMaterial-parser/data.json</code></div>
+      </div>
+      <p>请求头中 Token 的用法：<code>headers["X-ND-AUTH"] = 'MAC id="&lt;TOKEN&gt;",nonce="0",mac="0"'</code>。</p>
+    </section>
+
+    <section id="download-flow">
+      <h2>5. 下载原理（核心逻辑）</h2>
+      <p>无论 GUI 还是脚本，下载都走同一套流程，核心是 <code>parse()</code> 函数：</p>
+      <div class="flow">
+        <span class="step">页面 URL</span><span class="arr">→</span>
+        <span class="step">提取 contentId / contentType</span><span class="arr">→</span>
+        <span class="step">请求详情 JSON 接口</span><span class="arr">→</span>
+        <span class="step">取 ti_items 中的源文件直链</span><span class="arr">→</span>
+        <span class="step">（可选）拼装章节书签</span><span class="arr">→</span>
+        <span class="step">流式下载 + 写书签</span>
+      </div>
+      <table>
+        <tr><th>函数</th><th>作用</th></tr>
+        <tr><td><code>parse(url, bookmarks)</code></td><td>解析页面 URL，返回 <code>(资源直链, 标题, 章节列表)</code>；解析失败返回 <code>(None, None, None)</code></td></tr>
+        <tr><td><code>download_file(url, save_path, chapters)</code></td><td>流式下载文件到 <code>save_path</code>，若传入 <code>chapters</code> 则写入书签（依赖全局 <code>download_states</code> 与 GUI，脚本中需简化）</td></tr>
+        <tr><td><code>add_bookmarks(pdf_path, chapters)</code></td><td>用 pypdf 给 PDF 写入多级书签目录</td></tr>
+        <tr><td><code>set_access_token(token)</code></td><td>设置并持久化 Token，同时更新请求头</td></tr>
+      </table>
+      <div class="note"><b>关于直链</b><br>已设置 Token 时使用私有节点 <code>r1-ndr-private.ykt.cbern.com.cn</code>；未设置 Token 时把地址改写为公开节点 <code>c1.ykt.cbern.com.cn</code> 作为兜底。</div>
+    </section>
+
+    <section id="script">
+      <h2>6. 用脚本 / 方法调用下载</h2>
+      <p>项目本身没有 CLI，但可以在项目根目录新建脚本，复用同样的接口逻辑来实现"命令行下载"。下面示例是独立自包含的（不依赖 GUI），仅需 <code>requests</code>（写书签额外需要 <code>pypdf</code>）。</p>
+
+      <h3 id="script-min">6.1 最小下载脚本</h3>
+      <p>把课本页面网址作为命令行参数传入，直接下载 PDF：</p>
+      <pre><code><span class="tok-c"># download_cli.py —— 放在项目根目录，用法：python download_cli.py "&lt;页面URL&gt;" [输出目录]</span>
+<span class="tok-k">import</span> sys, os, re, requests
+
+<span class="tok-n">ACCESS_TOKEN</span> = os.environ.get(<span class="tok-s">"SMARTEDU_TOKEN"</span>)  <span class="tok-c"># 可选：export SMARTEDU_TOKEN=xxx</span>
+<span class="tok-n">session</span> = requests.Session()
+<span class="tok-n">session</span>.proxies = {}
+<span class="tok-n">headers</span> = {<span class="tok-s">"X-ND-AUTH"</span>: <span class="tok-s">f'MAC id="{ACCESS_TOKEN or "0"}",nonce="0",mac="0"'</span>}
+
+<span class="tok-k">def</span> <span class="tok-f">parse</span>(url):
+    <span class="tok-c"># 1) 从 URL 中取 contentId / contentType</span>
+    qs = dict(q.split(<span class="tok-s">"="</span>, 1) <span class="tok-k">for</span> q <span class="tok-k">in</span> url.split(<span class="tok-s">"?"</span>, 1)[-1].split(<span class="tok-s">"&"</span>) <span class="tok-k">if</span> <span class="tok-s">"="</span> <span class="tok-k">in</span> q)
+    content_id = qs.get(<span class="tok-s">"contentId"</span>)
+    content_type = qs.get(<span class="tok-s">"contentType"</span>, <span class="tok-s">"assets_document"</span>)
+    <span class="tok-k">if</span> <span class="tok-k">not</span> content_id:
+        <span class="tok-k">return</span> None, None
+
+    <span class="tok-c"># 2) 选择详情接口</span>
+    <span class="tok-k">if</span> content_type == <span class="tok-s">"thematic_course"</span>:
+        api = <span class="tok-s">f"https://s-file-1.ykt.cbern.com.cn/zxx/ndrs/special_edu/resources/details/{content_id}.json"</span>
+    <span class="tok-k">else</span>:
+        api = <span class="tok-s">f"https://s-file-1.ykt.cbern.com.cn/zxx/ndrv2/resources/tch_material/details/{content_id}.json"</span>
+    data = session.get(api).json()
+    title = data.get(<span class="tok-s">"title"</span>) <span class="tok-k">or</span> <span class="tok-s">"download"</span>
+
+    <span class="tok-c"># 3) 取源文件直链</span>
+    resource_url = None
+    <span class="tok-k">for</span> item <span class="tok-k">in</span> data.get(<span class="tok-s">"ti_items"</span>, []):
+        <span class="tok-k">if</span> item.get(<span class="tok-s">"ti_is_source_file"</span>):
+            resource_url = item.get(<span class="tok-s">"ti_storage"</span>)
+            <span class="tok-k">if</span> resource_url:
+                base = <span class="tok-s">"https://r1-ndr-private.ykt.cbern.com.cn"</span> <span class="tok-k">if</span> ACCESS_TOKEN <span class="tok-k">else</span> <span class="tok-s">"https://c1.ykt.cbern.com.cn"</span>
+                resource_url = resource_url.replace(<span class="tok-s">"cs_path:${ref-path}"</span>, base)
+            <span class="tok-k">else</span>:
+                resource_url = next((u <span class="tok-k">for</span> u <span class="tok-k">in</span> item.get(<span class="tok-s">"ti_storages"</span>, []) <span class="tok-k">if</span> u), None)
+                <span class="tok-k">if</span> resource_url <span class="tok-k">and</span> <span class="tok-k">not</span> ACCESS_TOKEN:
+                    resource_url = re.sub(<span class="tok-s">r"^https?://(?:.+).ykt.cbern.com.cn/(.+)$"</span>,
+                                          <span class="tok-s">r"https://c1.ykt.cbern.com.cn/\1"</span>, resource_url)
+            <span class="tok-k">break</span>
+    <span class="tok-k">return</span> resource_url, title
+
+<span class="tok-k">def</span> <span class="tok-f">download</span>(resource_url, save_path):
+    <span class="tok-k">with</span> session.get(resource_url, headers=headers, stream=<span class="tok-k">True</span>) <span class="tok-k">as</span> r:
+        r.raise_for_status()
+        <span class="tok-k">with</span> open(save_path, <span class="tok-s">"wb"</span>) <span class="tok-k">as</span> f:
+            <span class="tok-k">for</span> chunk <span class="tok-k">in</span> r.iter_content(chunk_size=262144):
+                f.write(chunk)
+
+<span class="tok-k">if</span> __name__ == <span class="tok-s">"__main__"</span>:
+    url = sys.argv[1]
+    out_dir = sys.argv[2] <span class="tok-k">if</span> len(sys.argv) > 2 <span class="tok-k">else</span> <span class="tok-s">"."</span>
+    link, title = parse(url)
+    <span class="tok-k">if</span> <span class="tok-k">not</span> link:
+        print(<span class="tok-s">"解析失败：请检查 URL 或 Token"</span>); sys.exit(1)
+    path = os.path.join(out_dir, <span class="tok-s">f"{title}.pdf"</span>)
+    print(<span class="tok-s">f"下载：{title}\n直链：{link}"</span>)
+    download(link, path)
+    print(<span class="tok-s">f"完成：{path}"</span>)</code></pre>
+      <p>运行：</p>
+      <pre><code><span class="tok-c"># 不带 Token（走公开兜底节点）</span>
+python download_cli.py <span class="tok-s">"https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&amp;contentId=XXXX"</span> ./out
+
+<span class="tok-c"># 带 Token（更可靠）</span>
+<span class="tok-k">export</span> SMARTEDU_TOKEN=<span class="tok-s">"你的AccessToken"</span>
+python download_cli.py <span class="tok-s">"https://basic.smartedu.cn/tchMaterial/detail?...&amp;contentId=XXXX"</span></code></pre>
+
+      <h3 id="script-batch">6.2 批量下载 + 写入书签</h3>
+      <p>从一个文本文件读取多行 URL 批量下载，并用 <code>pypdf</code> 写入书签（书签数据结构与主程序一致：<code>{"title", "page_index", "children"}</code>）：</p>
+      <pre><code><span class="tok-c"># 复用 6.1 的 parse/download/session/headers；这里演示书签部分</span>
+<span class="tok-k">from</span> pypdf <span class="tok-k">import</span> PdfReader, PdfWriter
+
+<span class="tok-k">def</span> <span class="tok-f">add_bookmarks</span>(pdf_path, chapters):
+    reader, writer = PdfReader(pdf_path), PdfWriter()
+    writer.append_pages_from_reader(reader)
+    <span class="tok-k">def</span> <span class="tok-f">walk</span>(items, parent=<span class="tok-k">None</span>):
+        <span class="tok-k">for</span> ch <span class="tok-k">in</span> items:
+            idx = ch.get(<span class="tok-s">"page_index"</span>)
+            <span class="tok-k">if</span> idx <span class="tok-k">is</span> <span class="tok-k">None</span>: <span class="tok-k">continue</span>
+            page = int(idx) - 1
+            <span class="tok-k">if</span> 0 &lt;= page &lt; len(writer.pages):
+                node = writer.add_outline_item(ch.get(<span class="tok-s">"title"</span>, <span class="tok-s">"章节"</span>), page, parent=parent)
+                <span class="tok-k">if</span> ch.get(<span class="tok-s">"children"</span>): walk(ch[<span class="tok-s">"children"</span>], node)
+    walk(chapters)
+    <span class="tok-k">with</span> open(pdf_path, <span class="tok-s">"wb"</span>) <span class="tok-k">as</span> f:
+        writer.write(f)
+
+<span class="tok-k">def</span> <span class="tok-f">batch</span>(url_file, out_dir=<span class="tok-s">"."</span>):
+    <span class="tok-k">for</span> line <span class="tok-k">in</span> open(url_file, encoding=<span class="tok-s">"utf-8"</span>):
+        url = line.strip()
+        <span class="tok-k">if</span> <span class="tok-k">not</span> url: <span class="tok-k">continue</span>
+        link, title = parse(url)
+        <span class="tok-k">if</span> <span class="tok-k">not</span> link:
+            print(<span class="tok-s">f"跳过（解析失败）：{url}"</span>); <span class="tok-k">continue</span>
+        path = os.path.join(out_dir, <span class="tok-s">f"{title}.pdf"</span>)
+        download(link, path)
+        print(<span class="tok-s">f"完成：{path}"</span>)</code></pre>
+      <div class="tip"><b>更省事的做法</b><br>如果你不想重写逻辑，也可以直接在脚本里 <code>import importlib.util</code> 动态加载 <code>src/tchMaterial-parser.pyw</code> 并调用其中的 <code>parse()</code>。但该文件在导入时会立即创建 Tkinter 窗口并联网拉取资源列表，因此更推荐上面这种"抽取核心逻辑"的独立脚本方式。</div>
+      <div class="warn"><b>书签页码来源</b><br>完整章节标题+页码需要平台的 <code>ebook_mapping</code> 与 <code>tree</code> 接口配合（见主程序 <code>parse()</code> 第 4 步）。若只做纯下载可忽略书签部分。</div>
+    </section>
+
+    <section id="webapp">
+      <h2>7. Web 版批量下载工具</h2>
+      <p>项目新增了一个基于 Flask 的浏览器端工具 <code>webapp.py</code>：在网页里<b>设置 Token → 粘贴多个网址 → 一键批量下载</b>，带实时进度条、可选 PDF 书签，下载完成后可逐个点击链接保存。它复用与 GUI 相同的解析/下载逻辑，无需图形界面，适合服务器 / 远程使用。</p>
+
+      <h3 id="webapp-run">安装与启动</h3>
+      <pre><code><span class="tok-c"># 安装 Web 版依赖（flask + requests + pypdf）</span>
+pip install -r requirements-web.txt
+
+<span class="tok-c"># 启动（默认 http://127.0.0.1:5001）</span>
+python webapp.py
+
+<span class="tok-c"># 自定义端口</span>
+PORT=8080 python webapp.py</code></pre>
+      <p>浏览器打开提示的地址后：</p>
+      <ol>
+        <li>（可选）在顶部输入 <b>Access Token</b>，页面内有"复制脚本"按钮，可一键复制获取 Token 的控制台脚本。</li>
+        <li>在文本框粘贴一个或多个课本网址（<b>每行一个</b>，自动去重）。</li>
+        <li>按需勾选"添加 PDF 书签目录"，点击"开始下载"，观察每个文件的进度与状态。</li>
+        <li>完成后点击各文件的"下载 PDF ↓"保存到本地。服务端文件默认存放在项目的 <code>downloads/</code> 目录（已在 .gitignore 忽略）。</li>
+      </ol>
+      <div class="tip"><b>特点</b><br>批量并按顺序下载 · 每文件独立进度条 · 失败会显示<b>真实原因</b>（如 <code>HTTP 403（Token 过期/无效）</code>、<code>未找到源文件</code> 等）· 同名文件自动加序号避免覆盖。</div>
+      <div class="warn"><b>注意</b><br>内置的是 Flask 开发服务器，仅建议本机 / 内网使用；对外部署请使用正式 WSGI 服务器（如 gunicorn / waitress）。Token 只保存在服务进程内存中，随进程退出而清空。</div>
+
+      <h3 id="webapp-api">接口说明（便于二次开发）</h3>
+      <table>
+        <tr><th>方法/路径</th><th>说明</th></tr>
+        <tr><td><code>GET /</code></td><td>返回网页界面</td></tr>
+        <tr><td><code>POST /api/start</code></td><td>提交任务，body 为 JSON：<code>{ "token": "", "bookmarks": true, "urls": "多行网址或数组" }</code>，返回 <code>{ "job_id", "count" }</code></td></tr>
+        <tr><td><code>GET /api/status/&lt;job_id&gt;</code></td><td>查询任务进度，返回每个文件的 <code>status / downloaded / total / filename / error</code></td></tr>
+        <tr><td><code>GET /download/&lt;filename&gt;</code></td><td>下载已完成的文件</td></tr>
+      </table>
+      <p>典型调用（不依赖网页，可脚本化批量下发）：</p>
+      <pre><code>curl -X POST http://127.0.0.1:5001/api/start \
+  -H <span class="tok-s">"Content-Type: application/json"</span> \
+  -d <span class="tok-s">'{"token":"你的Token","bookmarks":true,"urls":"URL1\nURL2"}'</span></code></pre>
+    </section>
+
+    <section id="compare">
+      <h2>8. GUI / Web / CLI 怎么选</h2>
+      <p><b>结论：本机日常使用，GUI 最简单</b>（双击/一条命令即用，鼠标勾选即可）；<b>远程或想在网页操作、给别人用，选 Web</b>；<b>要自动化 / 集成到脚本，选 CLI</b>。</p>
+      <table>
+        <tr><th>维度</th><th>GUI（.pyw）</th><th>Web（webapp.py）</th><th>CLI（download_cli.py）</th></tr>
+        <tr><td>上手难度</td><td>最简单，纯点击</td><td>简单，浏览器操作</td><td>需敲命令</td></tr>
+        <tr><td>额外依赖</td><td>多（含 tkinter、Pillow 等）</td><td>中（flask+requests+pypdf）</td><td>少（requests[+pypdf]）</td></tr>
+        <tr><td>运行环境</td><td>需图形界面桌面</td><td>任意有浏览器可访问即可（含远程）</td><td>纯命令行/服务器</td></tr>
+        <tr><td>批量下载</td><td>✔（选文件夹）</td><td>✔（多行 URL + 进度）</td><td>✔（读取 URL 文件）</td></tr>
+        <tr><td>资源列表树选择</td><td>✔ 内置</td><td>✘（需自己贴网址）</td><td>✘</td></tr>
+        <tr><td>自动化/集成</td><td>不适合</td><td>有 HTTP 接口，可集成</td><td>最适合</td></tr>
+        <tr><td>适用场景</td><td>个人本机下载</td><td>网页操作 / 多人 / 远程</td><td>脚本、定时任务、CI</td></tr>
+      </table>
+      <div class="note"><b>一句话</b><br>只是自己在电脑上下几本课本 → 用 <b>GUI</b>；想在浏览器里操作或部署给别人用 → 用 <b>Web</b>；要写进脚本自动跑 → 用 <b>CLI</b>。三者共用同一套解析/下载核心逻辑。</div>
+    </section>
+
+    <section id="build">
+      <h2>9. 打包为可执行文件（可选）</h2>
+      <p>项目提供了 PyInstaller 配置 <code>tchMaterial-parser.spec</code>，可打包成免安装的可执行文件 / macOS App：</p>
+      <pre><code>pip install pyinstaller
+pyinstaller tchMaterial-parser.spec
+<span class="tok-c"># 产物在 dist/ 目录下</span></code></pre>
+      <div class="warn"><b>macOS</b><br>未签名的 App 首次运行可能提示"已损坏"，需执行：<br><code>xattr -cr /path/to/tchMaterial-parser.app</code></div>
+      <p>此外也可通过发行渠道直接安装：GitHub Releases、<code>winget install tchMaterial-parser</code>（Windows）、<code>yay -S tchmaterial-parser</code>（Arch Linux）。</p>
+    </section>
+
+    <section id="faq">
+      <h2>10. 常见问题</h2>
+      <h3>下载失败？</h3>
+      <ul>
+        <li>未设置 Token：兜底方式可能已失效，请设置 Access Token。</li>
+        <li>已设置 Token：可能已过期（约 7 天），重新获取。</li>
+        <li>返回 401/403：Token 无效或过期。</li>
+        <li>检查网络连接与 URL 是否有效（旧资源可能已下架）。</li>
+      </ul>
+      <h3>能不能不装 GUI 依赖只跑脚本？</h3>
+      <p>可以。第 6 节的脚本只需要 <code>requests</code>（书签需 <code>pypdf</code>），不需要 Tkinter、Pillow、pyperclip、psutil。</p>
+      <h3>Token 会不会泄露？</h3>
+      <p>工具不上传 Token，仅本地保存用于请求授权。请勿在公开场合分享 Token。</p>
+    </section>
+
+    <footer>
+      基于项目 <b>tchMaterial-parser v4.0</b> 源码整理 · 遵循 MIT 许可证 ·
+      原项目：<a href="https://github.com/happycola233/tchMaterial-parser" target="_blank">happycola233/tchMaterial-parser</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
