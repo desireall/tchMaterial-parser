@@ -1,0 +1,4 @@
+# Web 版（webapp.py）所需依赖
+flask
+requests
+pypdf
